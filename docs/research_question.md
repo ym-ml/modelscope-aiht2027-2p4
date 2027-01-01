@@ -1,6 +1,8 @@
 ## 1.1 Does increasing the weight of an unreliable functional reward hurt web generation performance?
-[WebGen-R1-algorithm-figure8](./related_work/2604.20398.pdf)
+
 提高不可靠的功能奖励权重，是否会损害网站生成性能？
+
+[WebGen-R1-algorithm-figure8](./related_work/2604.20398.pdf)
 
 | 实验 | 视觉奖励 | 功能奖励 | 功能权重 |
 |---|---|---|---:|
