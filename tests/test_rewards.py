@@ -1,7 +1,4 @@
 import math
-import subprocess
-import sys
-from pathlib import Path
 
 import pytest
 
@@ -56,19 +53,3 @@ def test_single_component_has_zero_baseline_when_removed():
 def test_invalid_group_is_rejected(rewards, weights):
     with pytest.raises(ValueError):
         analyze_group(rewards, weights)
-
-
-def test_demo_exposes_weight_and_constant_control():
-    result = subprocess.run(
-        [sys.executable, "scripts/analyze_rewards.py", "--gamma", "10"],
-        cwd=Path(__file__).resolve().parents[1],
-        check=True,
-        capture_output=True,
-        text=True,
-    )
-    functional_rows = [
-        line.split()
-        for line in result.stdout.splitlines()
-        if line.strip().startswith("functional ")
-    ]
-    assert [row[-1] for row in functional_rows] == ["0.0%", "100.0%"]

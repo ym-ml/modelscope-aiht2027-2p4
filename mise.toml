@@ -17,8 +17,4 @@ run = [
 ]
 
 [tasks.fmt]
-run = "uv run --locked ruff format src scripts tests"
-
-[tasks.demo]
-description = "Compare GRPO advantages across functional reward weights"
-run = "uv run --locked python scripts/analyze_rewards.py"
+run = "uv run --locked ruff format ."
