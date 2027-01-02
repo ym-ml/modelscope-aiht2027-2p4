@@ -1,4 +1,24 @@
 [tools]
-uv = "latest"
+uv = "0.11.0"
 
-[settings]
+[tasks.setup]
+description = "Create the project environment from uv.lock"
+run = "uv sync --locked"
+
+[tasks.test]
+run = "uv run --locked pytest -q"
+
+[tasks.check]
+description = "Check formatting, lint and run tests"
+run = [
+  "uv run --locked ruff format --check .",
+  "uv run --locked ruff check .",
+  "uv run --locked pytest -q",
+]
+
+[tasks.fmt]
+run = "uv run --locked ruff format src scripts tests"
+
+[tasks.demo]
+description = "Compare GRPO advantages across functional reward weights"
+run = "uv run --locked python scripts/analyze_rewards.py"
