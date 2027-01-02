@@ -2,6 +2,9 @@
 
 魔搭 AI 公开赛 2027 课题 2.4。
 
+## RoadMap
+审阅 [roadmap](roadmap.md)
+
 ## 运行
 
 审阅 [mise.toml](./mise.toml)
